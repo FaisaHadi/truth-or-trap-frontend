@@ -87,10 +87,11 @@ export default function LobbyPage() {
     <ProtectedRoute>
       <main className="page-shell">
         <div className="neo-container">
+          {/* ✅ FIX: Responsive navigation */}
           <nav className="neo-nav">
             <div>
-              <div className="brand-font" style={{ fontSize: 28 }}>TRUTH OR TRAP LOBBY</div>
-              <div style={{ fontWeight: 800 }}>Halo, {user?.username}. Pilih room dan mulai cerita bercabang.</div>
+              <div className="brand-font" style={{ fontSize: "clamp(20px, 5vw, 28px)" }}>TRUTH OR TRAP LOBBY</div>
+              <div style={{ fontWeight: 800, fontSize: "clamp(13px, 3vw, 16px)" }}>Halo, {user?.username}. Pilih room dan mulai cerita bercabang.</div>
             </div>
             <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
               <Link className="btn btn-green btn-sm" href="/leaderboard"><Trophy size={16} /> Leaderboard</Link>
@@ -98,21 +99,24 @@ export default function LobbyPage() {
             </div>
           </nav>
 
-          <section className="neo-grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(180px,1fr))", marginBottom: 22 }}>
-            <div className="stat-tile" style={{ background: "var(--c-blue)" }}><Users size={26} /><div className="brand-font" style={{ fontSize: 32 }}>{activeRooms.length}</div><strong>Room aktif</strong></div>
-            <div className="stat-tile" style={{ background: "var(--c-green)" }}><Trophy size={26} /><div className="brand-font" style={{ fontSize: 32 }}>{user?.reputation ?? 0}</div><strong>Reputasi kamu</strong></div>
-            <div className="stat-tile" style={{ background: "var(--c-pink)" }}><DoorOpen size={26} /><div className="brand-font" style={{ fontSize: 32 }}>2+</div><strong>Minimum pemain</strong></div>
+          {/* ✅ FIX: Stats grid responsive - reduced minmax from 180px to 140px */}
+          <section className="neo-grid stats-grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(140px,1fr))", marginBottom: 22 }}>
+            <div className="stat-tile" style={{ background: "var(--c-blue)" }}><Users size={26} /><div className="brand-font" style={{ fontSize: "clamp(24px, 6vw, 32px)" }}>{activeRooms.length}</div><strong style={{ fontSize: "clamp(12px, 3vw, 14px)" }}>Room aktif</strong></div>
+            <div className="stat-tile" style={{ background: "var(--c-green)" }}><Trophy size={26} /><div className="brand-font" style={{ fontSize: "clamp(24px, 6vw, 32px)" }}>{user?.reputation ?? 0}</div><strong style={{ fontSize: "clamp(12px, 3vw, 14px)" }}>Reputasi kamu</strong></div>
+            <div className="stat-tile" style={{ background: "var(--c-pink)" }}><DoorOpen size={26} /><div className="brand-font" style={{ fontSize: "clamp(24px, 6vw, 32px)" }}>2+</div><strong style={{ fontSize: "clamp(12px, 3vw, 14px)" }}>Minimum pemain</strong></div>
           </section>
 
-          <div className="neo-grid" style={{ gridTemplateColumns: "minmax(0,1.35fr) minmax(280px,.65fr)", alignItems: "start" }}>
-            <section className="neo-card" style={{ padding: 20 }}>
+          {/* ✅ FIX: Lobby layout responsive - stack on mobile */}
+          <div className="neo-grid lobby-layout" style={{ gridTemplateColumns: "minmax(0,1.35fr) minmax(280px,.65fr)", alignItems: "start" }}>
+            <section className="neo-card" style={{ padding: "clamp(12px, 3vw, 20px)" }}>
               <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", marginBottom: 14 }}>
-                <h1 className="brand-font" style={{ fontSize: 34, margin: 0 }}>MULTIPLAYER ROOM</h1>
+                <h1 className="brand-font" style={{ fontSize: "clamp(24px, 6vw, 34px)", margin: 0 }}>MULTIPLAYER ROOM</h1>
                 <button className="btn btn-blue btn-sm" onClick={loadData}><RefreshCcw size={16} /> Refresh</button>
               </div>
 
-              <form onSubmit={createRoom} className="neo-panel" style={{ padding: 14, background: "var(--c-primary-soft)", marginBottom: 18 }}>
-                <div className="neo-grid" style={{ gridTemplateColumns: "minmax(220px,1fr) 120px auto", alignItems: "end" }}>
+              {/* ✅ FIX: Form grid responsive - stack on mobile */}
+              <form onSubmit={createRoom} className="neo-panel" style={{ padding: "clamp(10px, 2.5vw, 14px)", background: "var(--c-primary-soft)", marginBottom: 18 }}>
+                <div className="neo-grid form-grid" style={{ gridTemplateColumns: "minmax(220px,1fr) 120px auto", alignItems: "end" }}>
                   <div>
                     <label className="label">Nama room</label>
                     <input className="input" value={name} onChange={(event) => setName(event.target.value)} />
@@ -129,14 +133,14 @@ export default function LobbyPage() {
                 <div className="neo-grid">
                   {activeRooms.map((room) => (
                     <article key={room.id} className="stat-tile">
-                      <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap" }}>
-                        <div>
-                          <h2 className="brand-font" style={{ fontSize: 24, margin: 0 }}>{room.name}</h2>
-                          <p style={{ margin: "4px 0", fontWeight: 800 }}>Kode: {room.code} | Host: {room.host_name || "-"}</p>
+                      <div style={{ display: "flex", justifyContent: "space-between", gap: 12, flexWrap: "wrap", alignItems: "center" }}>
+                        <div style={{ flex: "1 1 200px" }}>
+                          <h2 className="brand-font" style={{ fontSize: "clamp(18px, 5vw, 24px)", margin: 0 }}>{room.name}</h2>
+                          <p style={{ margin: "4px 0", fontWeight: 800, fontSize: "clamp(12px, 3vw, 14px)" }}>Kode: {room.code} | Host: {room.host_name || "-"}</p>
                           <span className={`neo-badge ${room.status === "active" ? "red" : "green"}`}>{room.status}</span>
                           <span className="neo-badge blue" style={{ marginLeft: 8 }}>{room.player_count || 0}/{room.max_players} pemain</span>
                         </div>
-                        <button className="btn btn-green" onClick={() => joinRoom(room.id)}><DoorOpen size={18} /> Join</button>
+                        <button className="btn btn-green" style={{ minWidth: "100px" }} onClick={() => joinRoom(room.id)}><DoorOpen size={18} /> Join</button>
                       </div>
                     </article>
                   ))}
@@ -145,11 +149,11 @@ export default function LobbyPage() {
               )}
             </section>
 
-            <aside className="neo-card" style={{ padding: 20 }}>
-              <h2 className="brand-font" style={{ fontSize: 28, marginTop: 0 }}>TOP PLAYER</h2>
+            <aside className="neo-card" style={{ padding: "clamp(12px, 3vw, 20px)" }}>
+              <h2 className="brand-font" style={{ fontSize: "clamp(20px, 5vw, 28px)", marginTop: 0 }}>TOP PLAYER</h2>
               <div className="neo-grid">
                 {leaderboard.slice(0, 8).map((entry, index) => (
-                  <div key={entry.id} className="neo-panel" style={{ padding: 12, background: "white", fontWeight: 900 }}>
+                  <div key={entry.id} className="neo-panel" style={{ padding: 12, background: "white", fontWeight: 900, fontSize: "clamp(13px, 3vw, 14px)" }}>
                     #{index + 1} {entry.username}
                     <div className="mini-text">{entry.total_points || entry.reputation || 0} poin | Trust {entry.trust_score}</div>
                   </div>

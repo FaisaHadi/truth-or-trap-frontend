@@ -37,10 +37,12 @@ export default function RegisterPage() {
 
   return (
     <main className="page-shell" style={{ display: "grid", placeItems: "center" }}>
-      <section className="neo-card" style={{ width: "min(460px,100%)", padding: 24, background: "var(--c-green)" }}>
-        <Link href="/" className="brand-font" style={{ fontSize: 24, textDecoration: "none" }}>TRUTH OR TRAP</Link>
-        <h1 className="brand-font" style={{ fontSize: 42, margin: "18px 0 6px" }}>REGISTER</h1>
-        <p style={{ marginTop: 0, fontWeight: 800 }}>Buat identitas pemain untuk room multiplayer real-time.</p>
+      {/* ✅ FIX: Responsive card width and padding */}
+      <section className="neo-card" style={{ width: "min(460px,100%)", padding: "clamp(16px, 4vw, 24px)", background: "var(--c-green)" }}>
+        <Link href="/" className="brand-font" style={{ fontSize: "clamp(20px, 5vw, 24px)", textDecoration: "none" }}>TRUTH OR TRAP</Link>
+        {/* ✅ FIX: Responsive heading */}
+        <h1 className="brand-font" style={{ fontSize: "clamp(32px, 8vw, 42px)", margin: "18px 0 6px" }}>REGISTER</h1>
+        <p style={{ marginTop: 0, fontWeight: 800, fontSize: "clamp(14px, 3.5vw, 16px)" }}>Buat identitas pemain untuk room multiplayer real-time.</p>
 
         <form onSubmit={handleSubmit} style={{ display: "grid", gap: 14, marginTop: 22 }}>
           <div>

@@ -34,10 +34,12 @@ export default function LoginPage() {
 
   return (
     <main className="page-shell" style={{ display: "grid", placeItems: "center" }}>
-      <section className="neo-card" style={{ width: "min(440px,100%)", padding: 24, background: "var(--c-pink)" }}>
-        <Link href="/" className="brand-font" style={{ fontSize: 24, textDecoration: "none" }}>TRUTH OR TRAP</Link>
-        <h1 className="brand-font" style={{ fontSize: 42, margin: "18px 0 6px" }}>LOGIN</h1>
-        <p style={{ marginTop: 0, fontWeight: 800 }}>Masuk ke lobby dan lanjutkan sesi cerita tim.</p>
+      {/* ✅ FIX: Responsive card width and padding */}
+      <section className="neo-card" style={{ width: "min(440px,100%)", padding: "clamp(16px, 4vw, 24px)", background: "var(--c-pink)" }}>
+        <Link href="/" className="brand-font" style={{ fontSize: "clamp(20px, 5vw, 24px)", textDecoration: "none" }}>TRUTH OR TRAP</Link>
+        {/* ✅ FIX: Responsive heading */}
+        <h1 className="brand-font" style={{ fontSize: "clamp(32px, 8vw, 42px)", margin: "18px 0 6px" }}>LOGIN</h1>
+        <p style={{ marginTop: 0, fontWeight: 800, fontSize: "clamp(14px, 3.5vw, 16px)" }}>Masuk ke lobby dan lanjutkan sesi cerita tim.</p>
 
         <form onSubmit={handleSubmit} style={{ display: "grid", gap: 14, marginTop: 22 }}>
           <div>

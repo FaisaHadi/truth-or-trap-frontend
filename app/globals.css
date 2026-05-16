@@ -350,21 +350,57 @@ a { color: inherit; }
   }
   
   .stat-tile { padding: 12px; }
+  
+  /* ✅ FIX: Responsive grid for stat tiles */
+  .stats-grid { grid-template-columns: 1fr !important; }
+  
+  /* ✅ FIX: Stack lobby layout */
+  .lobby-layout { grid-template-columns: 1fr !important; }
+  
+  /* ✅ FIX: Responsive form grid */
+  .form-grid { grid-template-columns: 1fr !important; }
+  .form-grid .btn { margin-top: 8px; }
 }
 
 /* ✅ Small Mobile Devices (480px) */
 @media (max-width: 480px) {
   .page-shell { padding: 10px; }
-  .neo-card { border-radius: 12px; }
+  .neo-card { 
+    border-radius: 12px;
+    padding: 16px !important; /* Override inline styles */
+  }
   
   /* ✅ FIX: Larger touch targets (44px minimum per Apple HIG) */
   .btn { 
     min-height: 44px; 
-    font-size: 14px; 
+    font-size: 14px;
+    padding: 12px 14px;
   }
   
   /* ✅ FIX: Further reduce text size for small screens */
   .story-copy h1 { font-size: clamp(24px, 7vw, 36px); }
   .story-copy p { font-size: 14px; }
   .compact-title { font-size: 18px; }
+  
+  /* ✅ FIX: Responsive heading sizes */
+  .brand-font { font-size: 20px !important; }
+  h1.brand-font { font-size: clamp(28px, 8vw, 42px) !important; }
+  h2.brand-font { font-size: clamp(20px, 6vw, 28px) !important; }
+  
+  /* ✅ FIX: Responsive badges */
+  .neo-badge { 
+    font-size: 10px;
+    padding: 3px 8px;
+    min-height: 24px;
+  }
+  
+  /* ✅ FIX: Chat form responsive */
+  .chat-form { 
+    flex-direction: column !important;
+    gap: 8px !important;
+  }
+  .chat-form .btn { width: 100%; }
+  
+  /* ✅ FIX: Feature grid responsive */
+  .feature-grid { grid-template-columns: 1fr !important; }
 }

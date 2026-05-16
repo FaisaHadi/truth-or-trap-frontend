@@ -14,8 +14,9 @@ export default function LandingPage() {
   return (
     <main className="page-shell">
       <div className="neo-container">
+        {/* ✅ FIX: Navigation responsive */}
         <nav className="neo-nav">
-          <Link href="/" className="brand-font" style={{ fontSize: 24, textDecoration: "none" }}>
+          <Link href="/" className="brand-font" style={{ fontSize: "clamp(20px, 5vw, 24px)", textDecoration: "none" }}>
             TRUTH OR TRAP
           </Link>
           <div style={{ display: "flex", gap: 10, flexWrap: "wrap" }}>
@@ -24,12 +25,14 @@ export default function LandingPage() {
           </div>
         </nav>
 
-        <section className="neo-card" style={{ padding: 28, background: "var(--c-blue)" }}>
+        {/* ✅ FIX: Hero section responsive padding */}
+        <section className="neo-card" style={{ padding: "clamp(16px, 4vw, 28px)", background: "var(--c-blue)" }}>
           <span className="neo-badge yellow">Interactive storytelling multiplayer</span>
-          <h1 className="brand-font" style={{ fontSize: "clamp(44px, 9vw, 104px)", lineHeight: .92, margin: "20px 0" }}>
+          <h1 className="brand-font" style={{ fontSize: "clamp(32px, 9vw, 104px)", lineHeight: .92, margin: "20px 0" }}>
             PILIHANMU MENENTUKAN ENDING.
           </h1>
-          <p style={{ maxWidth: 720, fontSize: 20, fontWeight: 800 }}>
+          {/* ✅ FIX: Paragraph responsive width and font size */}
+          <p style={{ maxWidth: "100%", fontSize: "clamp(16px, 4vw, 20px)", fontWeight: 800 }}>
             Masuk ke cerita investigasi, debat dengan tim lewat chat real-time, lalu ambil keputusan bersama memakai voting.
           </p>
           <div style={{ display: "flex", gap: 12, flexWrap: "wrap", marginTop: 24 }}>
@@ -38,15 +41,16 @@ export default function LandingPage() {
           </div>
         </section>
 
-        <section className="neo-grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(220px,1fr))", marginTop: 26 }}>
+        {/* ✅ FIX: Feature grid responsive - reduced minmax from 220px to 160px */}
+        <section className="neo-grid feature-grid" style={{ gridTemplateColumns: "repeat(auto-fit,minmax(160px,1fr))", marginTop: 26 }}>
           {steps.map((item, index) => {
             const Icon = item.icon;
             const colors = ["var(--c-green)", "var(--c-pink)", "var(--c-primary-soft)", "var(--c-violet)"];
             return (
               <article key={item.title} className="stat-tile" style={{ background: colors[index] }}>
                 <Icon size={30} />
-                <h2 className="brand-font" style={{ fontSize: 20, margin: "12px 0 6px" }}>{item.title}</h2>
-                <p style={{ margin: 0, fontWeight: 800 }}>{item.copy}</p>
+                <h2 className="brand-font" style={{ fontSize: "clamp(18px, 4vw, 20px)", margin: "12px 0 6px" }}>{item.title}</h2>
+                <p style={{ margin: 0, fontWeight: 800, fontSize: "clamp(13px, 3vw, 16px)" }}>{item.copy}</p>
               </article>
             );
           })}

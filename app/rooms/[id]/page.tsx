@@ -53,10 +53,11 @@ export default function GameRoomPage() {
     <ProtectedRoute>
       <main className="page-shell">
         <div className="neo-container">
+          {/* ✅ FIX: Responsive navigation */}
           <nav className="neo-nav floating-card">
             <div>
               <Link href="/lobby" className="btn btn-ghost btn-sm"><ArrowLeft size={16} /> Lobby</Link>
-              <div className="brand-font" style={{ fontSize: 28, marginTop: 10 }}>{room?.name || "Truth or Trap Room"}</div>
+              <div className="brand-font" style={{ fontSize: "clamp(20px, 5vw, 28px)", marginTop: 10 }}>{room?.name || "Truth or Trap Room"}</div>
               <div style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 6 }}>
                 <span className="neo-badge blue">{phaseTitle}</span>
                 <span className={`neo-badge ${connected ? "green" : "red"}`}>{connected ? <Radio size={14} /> : <WifiOff size={14} />} {connected ? "Realtime" : "Reconnect..."}</span>
@@ -179,7 +180,8 @@ export default function GameRoomPage() {
                     <div className="typing-line">{typingUsers.join(", ")} sedang mengetik...</div>
                   )}
                 </div>
-                <form onSubmit={sendMessage} style={{ display: "flex", gap: 8, marginTop: 10 }}>
+                {/* ✅ FIX: Responsive chat form */}
+                <form onSubmit={sendMessage} className="chat-form" style={{ display: "flex", gap: 8, marginTop: 10 }}>
                   <input
                     className="input dark-input"
                     value={chat}
@@ -190,7 +192,7 @@ export default function GameRoomPage() {
                     onBlur={() => actions.setTyping(false)}
                     placeholder="Diskusi keputusan..."
                   />
-                  <button className="btn btn-primary" aria-label="Kirim chat"><Send size={18} /></button>
+                  <button className="btn btn-primary" style={{ minWidth: "60px" }} aria-label="Kirim chat"><Send size={18} /></button>
                 </form>
               </section>
             </aside>
