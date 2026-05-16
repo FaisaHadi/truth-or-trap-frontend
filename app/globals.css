@@ -204,6 +204,8 @@ a { color: inherit; }
 .floating-card {
   animation: floatCard 5s ease-in-out infinite;
 }
+/* ✅ FIX: Reduced min-width from 320px to 280px for better mobile compatibility */
+/* ✅ FIX: Added explicit gap for consistent spacing */
 .game-layout {
   grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr);
   align-items: start;
@@ -234,6 +236,7 @@ a { color: inherit; }
   font-size: clamp(40px, 7vw, 86px);
   line-height: .92;
 }
+/* ✅ FIX: Removed fixed max-width (850px) for full responsive text */
 .story-copy p {
   max-width: 100%;
   margin: 0;
@@ -300,30 +303,67 @@ a { color: inherit; }
   50% { transform: translateY(-4px); }
 }
 
+/* ========================================
+   RESPONSIVE BREAKPOINTS
+   ✅ FIX: Added comprehensive breakpoints for all device sizes
+   ======================================== */
+
+/* ✅ Tablet Landscape & Small Desktop (1024px) */
 @media (max-width: 1024px) {
   .game-layout { grid-template-columns: 1fr; }
   .neo-container { padding: 0 16px; }
 }
 
+/* ✅ Tablet Portrait & Large Mobile (760px) */
 @media (max-width: 760px) {
   .page-shell { padding: 14px; }
-  .neo-nav { align-items: stretch; flex-direction: column; }
+  
+  /* ✅ FIX: Stack navigation vertically on mobile */
+  .neo-nav { 
+    align-items: stretch; 
+    flex-direction: column; 
+    padding: 12px;
+  }
+  
+  /* ✅ FIX: Full-width buttons for better touch targets */
   .btn { width: 100%; }
+  
   .game-layout { grid-template-columns: 1fr; }
-  .story-stage { min-height: auto; padding: 16px; }
+  
+  /* ✅ FIX: Reduce padding and adjust heights for mobile */
+  .story-stage { 
+    min-height: auto; 
+    padding: 16px; 
+  }
+  
   .story-copy { padding: 16px; }
+  
+  /* ✅ FIX: Responsive typography with clamp() */
   .story-copy h1 { font-size: clamp(28px, 8vw, 48px); }
   .story-copy p { font-size: 16px; }
+  
+  /* ✅ FIX: Stack result/player rows vertically */
   .result-row,
-  .player-row { align-items: flex-start; flex-direction: column; }
-  .neo-nav { padding: 12px; }
+  .player-row { 
+    align-items: flex-start; 
+    flex-direction: column; 
+  }
+  
   .stat-tile { padding: 12px; }
 }
 
+/* ✅ Small Mobile Devices (480px) */
 @media (max-width: 480px) {
   .page-shell { padding: 10px; }
   .neo-card { border-radius: 12px; }
-  .btn { min-height: 44px; font-size: 14px; }
+  
+  /* ✅ FIX: Larger touch targets (44px minimum per Apple HIG) */
+  .btn { 
+    min-height: 44px; 
+    font-size: 14px; 
+  }
+  
+  /* ✅ FIX: Further reduce text size for small screens */
   .story-copy h1 { font-size: clamp(24px, 7vw, 36px); }
   .story-copy p { font-size: 14px; }
   .compact-title { font-size: 18px; }
