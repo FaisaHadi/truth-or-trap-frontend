@@ -205,8 +205,9 @@ a { color: inherit; }
   animation: floatCard 5s ease-in-out infinite;
 }
 .game-layout {
-  grid-template-columns: minmax(0, 1.45fr) minmax(320px, .55fr);
+  grid-template-columns: minmax(0, 1.45fr) minmax(280px, .55fr);
   align-items: start;
+  gap: 18px;
 }
 .story-stage {
   min-height: 650px;
@@ -234,7 +235,7 @@ a { color: inherit; }
   line-height: .92;
 }
 .story-copy p {
-  max-width: 850px;
+  max-width: 100%;
   margin: 0;
   font-size: 20px;
   font-weight: 800;
@@ -299,12 +300,31 @@ a { color: inherit; }
   50% { transform: translateY(-4px); }
 }
 
+@media (max-width: 1024px) {
+  .game-layout { grid-template-columns: 1fr; }
+  .neo-container { padding: 0 16px; }
+}
+
 @media (max-width: 760px) {
   .page-shell { padding: 14px; }
   .neo-nav { align-items: stretch; flex-direction: column; }
   .btn { width: 100%; }
   .game-layout { grid-template-columns: 1fr; }
-  .story-stage { min-height: auto; }
+  .story-stage { min-height: auto; padding: 16px; }
+  .story-copy { padding: 16px; }
+  .story-copy h1 { font-size: clamp(28px, 8vw, 48px); }
+  .story-copy p { font-size: 16px; }
   .result-row,
   .player-row { align-items: flex-start; flex-direction: column; }
+  .neo-nav { padding: 12px; }
+  .stat-tile { padding: 12px; }
+}
+
+@media (max-width: 480px) {
+  .page-shell { padding: 10px; }
+  .neo-card { border-radius: 12px; }
+  .btn { min-height: 44px; font-size: 14px; }
+  .story-copy h1 { font-size: clamp(24px, 7vw, 36px); }
+  .story-copy p { font-size: 14px; }
+  .compact-title { font-size: 18px; }
 }
